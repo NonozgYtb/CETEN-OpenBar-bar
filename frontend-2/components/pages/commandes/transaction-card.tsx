@@ -13,10 +13,10 @@ import { Transaction } from "@/lib/api"
 import { cn, formatCustomFrenchDate, formatPrice } from "@/lib/utils"
 import {
   TransactionStateBadge,
-  transactionStateBadgeConfig,
   TransactionSupportBadge,
 } from "./transaction-badge"
 import { Separator } from "@/components/ui/separator"
+import { transactionStateBadgeConfig } from "@/lib/config"
 
 export const TransactionCard3 = ({
   transaction,

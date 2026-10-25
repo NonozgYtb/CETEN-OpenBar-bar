@@ -31,6 +31,7 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-lighter: var(--chart-2);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -64,7 +65,7 @@
   --accent: oklch(0.448 0.119 151.328);
   --accent-foreground: oklch(0.982 0.018 155.826);
   --destructive: oklch(0.704 0.191 22.216);
-  --warning: oklch(0.70 0.19 48);
+  --warning: oklch(0.7 0.19 48);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.56 0.021 213.5);
@@ -82,7 +83,6 @@
   --sidebar-accent-foreground: oklch(0.987 0.002 197.1);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.56 0.021 213.5);
-
   --sidebar-width: calc(var(--spacing) * 72);
   --header-height: calc(var(--spacing) * 12);
   --sidebar-borne-width: calc(var(--spacing) * 72);

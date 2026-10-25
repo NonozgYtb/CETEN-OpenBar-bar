@@ -1,68 +1,9 @@
 "use client"
 
 import { Badge, BadgeProps } from "@/components/ui/badge"
-import { Transaction, TransactionState } from "@/lib/api"
+import { Transaction } from "@/lib/api"
+import { transactionStateBadgeConfig, transactionStateStaffBadgeConfig } from "@/lib/config"
 import { IconDeviceDesktop, IconWorld } from "@tabler/icons-react"
-
-export const transactionStateBadgeConfig: Record<
-  TransactionState,
-  {
-    label: string
-    labelLowerCase: string
-    variant: "default" | "destructive" | "secondary" | "outline"
-  }
-> = {
-  started: {
-    label: "Envoyée",
-    labelLowerCase: "envoyée",
-    variant: "default",
-  },
-  canceled: {
-    label: "Annulée",
-    labelLowerCase: "annulée",
-    variant: "destructive",
-  },
-  taken_care_of: {
-    label: "Prise en charge",
-    labelLowerCase: "prise en charge",
-    variant: "secondary",
-  },
-  finished: {
-    label: "Terminée",
-    labelLowerCase: "terminée",
-    variant: "outline",
-  },
-}
-
-export const transactionStateStaffBadgeConfig: Record<
-  TransactionState,
-  {
-    label: string
-    labelLowerCase: string
-    variant: BadgeProps["variant"]
-  }
-> = {
-  started: {
-    label: "A traiter",
-    labelLowerCase: "à traiter",
-    variant: "warning",
-  },
-  canceled: {
-    label: "Annulée",
-    labelLowerCase: "annulée",
-    variant: "destructive",
-  },
-  taken_care_of: {
-    label: "Prise en charge",
-    labelLowerCase: "prise en charge",
-    variant: "secondary",
-  },
-  finished: {
-    label: "Terminée",
-    labelLowerCase: "terminée",
-    variant: "default",
-  },
-}
 
 export const TransactionSupportBadge = ({
   is_remote,

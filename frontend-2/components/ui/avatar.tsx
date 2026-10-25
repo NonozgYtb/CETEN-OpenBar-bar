@@ -2,8 +2,7 @@
 
 import * as React from "react"
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
-import { cn } from "@/lib/utils"
-import { getFullName } from "../providers/accounts-provider"
+import { cn, getFullName } from "@/lib/utils"
 
 function Avatar({
   className,
@@ -111,6 +110,7 @@ export {
 export const GenericAvatar = ({
   className = "size-8 rounded-lg",
   first_name,
+  full_name,
   last_name,
   picture,
   account,
@@ -118,6 +118,7 @@ export const GenericAvatar = ({
   className?: string
   first_name?: string
   last_name?: string
+  full_name?: string
   picture?: string
   account?: {
     first_name: string
@@ -125,7 +126,7 @@ export const GenericAvatar = ({
     google_picture?: string
   }
 }) => {
-  const fullName = getFullName({
+  const fullName = full_name || getFullName({
     first_name: first_name ?? account?.first_name ?? "",
     last_name: last_name ?? account?.last_name ?? "",
   })

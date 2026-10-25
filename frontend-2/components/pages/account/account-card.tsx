@@ -8,16 +8,10 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import {
-  getFullName,
   useAccount,
 } from "@/components/providers/accounts-provider"
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-  GenericAvatar,
-} from "@/components/ui/avatar"
-import { formatPrice } from "@/lib/utils"
+import { GenericAvatar } from "@/components/ui/avatar"
+import { formatPrice, getFullName } from "@/lib/utils"
 import { PriceBadge } from "@/components/layout/app-header"
 import { IconStarFilled } from "@tabler/icons-react"
 import { RefillDialog } from "./refill-dialog"

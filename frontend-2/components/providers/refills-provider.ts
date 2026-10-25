@@ -1,18 +1,32 @@
 "use client"
 
-import { ItemState } from "@/lib/api"
-import { apis, customUseQuery, QueryTag } from "./base-provider"
-import { redirect, useRouter } from "next/navigation"
-import { AxiosPromise } from "axios"
+import { apis, useCustomQuery, QueryTag } from "./base-provider"
+import { keepPreviousData } from "@tanstack/react-query"
 
-export const useRefills = () =>
-  customUseQuery({
-    queryKey: [QueryTag.Refills],
-    queryFn: () => apis.refills.getRefills(1),
+export const useSelfRefills = () =>
+  useCustomQuery({
+    queryKey: [QueryTag.SelfRefills],
+    queryFn: () => apis.refills.getSelfRefills(1),
   })
 
 export const usePendingRefills = () =>
-  customUseQuery({
+  useCustomQuery({
     queryKey: [QueryTag.RemoteRefills],
     queryFn: () => apis.refills.getPendingRemoteRefills(),
+  })
+
+export const useRefills = ({
+  page = 1,
+  limit = 10,
+  refetchInterval = 5000,
+}: {
+  page?: number
+  limit?: number
+  refetchInterval?: number
+}) =>
+  useCustomQuery({
+    queryKey: [QueryTag.RefillsGetAll],
+    queryFn: () => apis.refills.getRefills(page, limit),
+    refetchInterval,
+    placeholderData: keepPreviousData,
   })
